@@ -6,35 +6,19 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "rag": "node src/rag/index.js",
-    "mcp": "node src/mcp-server/index.js"
+    "dev": "nodemon src/server.js"
   },
   "dependencies": {
     "@koa/cors": "^5.0.0",
     "@koa/multer": "^4.0.0",
     "@koa/router": "^14.0.0",
-    "@langchain/openai": "^1.1.2",
-    "@modelcontextprotocol/sdk": "^1.23.0",
     "bcryptjs": "^3.0.3",
-    "cheerio": "^1.1.2",
-    "chroma": "^0.0.1",
     "dotenv": "^17.2.3",
-    "express": "^5.1.0",
-    "fs": "0.0.1-security",
     "jsonwebtoken": "^9.0.2",
     "koa": "^2.15.3",
     "koa-bodyparser": "^4.4.1",
-    "koa-router": "^13.0.1",
-    "langchain": "^1.0.6",
-    "mammoth": "^1.11.0",
     "mongoose": "^8.19.2",
-    "multer": "^2.0.2",
-    "ollama": "^0.6.3",
-    "openai": "^6.9.1",
-    "pdf-parse": "^2.4.5",
-    "socket.io": "^4.8.1",
-    "zod": "^4.1.13"
+    "socket.io": "^4.8.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.10"
