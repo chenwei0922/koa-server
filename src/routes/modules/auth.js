@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 import { register, login } from '../../controllers/authController.js';
 
 const router = new Router({ prefix: '/auth' });

@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 import { createOrder, getMyOrders, getOrderById } from '../../controllers/orderController.js';
 
 const router = new Router();

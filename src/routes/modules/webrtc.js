@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 import { getRooms, createRoom, getRoom } from '../../controllers/roomController.js';
 
 const router = new Router({ prefix: '/webrtc' });

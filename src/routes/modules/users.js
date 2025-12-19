@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 import { getProfile } from '../../controllers/userController.js';
 
 const router = new Router();

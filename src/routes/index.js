@@ -1,4 +1,4 @@
-import Router from 'koa-router';
+import Router from '@koa/router';
 import { requireAuth } from '../middleware/auth.js';
 import auth from './modules/auth.js';
 import products from './modules/products.js';
