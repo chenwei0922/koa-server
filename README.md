@@ -80,3 +80,18 @@ vercel --prod
 - 确保使用云 MongoDB（如 MongoDB Atlas），而不是本地 MongoDB
 - 数据库连接已优化为 serverless 环境，会自动重用连接
 - 所有路由都会通过 `/api/*` 路径访问
+
+
+# Mcp
+
+** 添加 Mcp Server 到 vscode **
+
+```bash
+code --add-mcp "{\"name\":\"my-server\",\"type\":\"http\",\"url\":\"http://localhost:3000/mcp\"}"
+```
+
+** MCP Inspector **
+
+```bash
+npx @modelcontextprotocol/inspector and connect to the streamable HTTP URL http://localhost:3000/mcp
+```
