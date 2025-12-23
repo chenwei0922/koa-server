@@ -95,3 +95,78 @@ code --add-mcp "{\"name\":\"my-server\",\"type\":\"http\",\"url\":\"http://local
 ```bash
 npx @modelcontextprotocol/inspector and connect to the streamable HTTP URL http://localhost:3000/mcp
 ```
+
+## 后端部署
+
+```bash
+sudo mkdir -p /var/www    #新建目录
+git clone https://github.com/chenwei0922/koa-server.git  #下载项目
+
+# 配置nodejs
+curl -fsSL https://deb.nodesource.com/setup_20.x | bash -   #下载并设置安装源
+apt-get install -y nodejs 
+npm install -g pnpm
+
+
+# 配置pm2
+npm install -g pm2                            #安装pm2
+pm2 start src/server.js --name "koa-server"   #启动服务
+pm2 logs koa-server   #日志查看启动是否成功
+pm2 startup           #生成开机自启动命令，终端会吐出一行以 sudo env PATH... 开头的命令，复制这行命令并在终端里运行它。
+pm2 save                 #保存当前应用列表，会“冻结”当前的进程列表，确保下次开机时自动恢复 koa-server
+pm2 list                 #查看当前运行状态
+pm2 restart koa-server   #重启服务，当更新了代码后，需要重启服务
+pm2 stop koa-server      #停止服务
+
+# 配置环境变量
+nano .env # 添加环境变量，粘贴你的配置，然后按 Ctrl+O 保存，Ctrl+X 退出
+
+# 配置nginx，打通外部访问
+apt install nginx -y                             #安装nginx
+sudo nano /etc/nginx/sites-available/koa-server  #创建配置文件
+sudo ln -s /etc/nginx/sites-available/koa-server /etc/nginx/sites-enabled/  #建立软链接
+sudo rm /etc/nginx/sites-enabled/default         # 删除默认的欢迎页面配置 (防止冲突)
+sudo nginx -t                                    # 检查配置文件是否正确
+sudo systemctl restart nginx                     # 重启 Nginx
+
+```
+
+```
+server {
+  listen 80;
+  server_name _;  # 因为你可能还没域名，这里代表“接受所有IP访问”
+
+  location / {
+      proxy_pass http://127.0.0.1:3000; # <--- ⚠️ 确认这里是你 Koa 的端口
+      proxy_http_version 1.1;
+      proxy_set_header Upgrade $http_upgrade;
+      proxy_set_header Connection 'upgrade';
+      proxy_set_header Host $host;
+      proxy_cache_bypass $http_upgrade;
+  }
+}
+```
+
+## 更新流程
+```bash
+cd /var/www/koa-server 
+git pull
+pnpm install
+pm2 restart koa-server
+
+pm2 logs --lines 100 #debug，查看日志
+pm2 monit            #debug,监控，看仪表盘
+```
+
+
+## 域名托管cloudflare，绑定域名，配置域名
+账户主页 -> 添加域 -> 将digital上的名称服务器修改为cloudflare的，cloudflare点立即检查
+dns记录，绑定ip跟域名，之后重启nginx
+
+```bash
+#https配置
+sudo apt install -y certbot python3-certbot-nginx  #安装插件Certbot，用 Certbot 来自动申请 Let's Encrypt 的免费证书
+sudo certbot --nginx                               #运行自动配置脚本
+
+```
+
